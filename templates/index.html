@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Packet Sentinels</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <h1>!!! Packet Sentinels !!!</h1>
+
+    <h2>Network Traffic Analyzer</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="file" required>
+
+        <button type="submit">
+            Upload & Analyze
+        </button>
+
+    </form>
+
+    {% if table %}
+
+        <h2>Top Protocols</h2>
+
+        <img src="{{ url_for('static', filename='chart.png') }}"
+        width="500">
+
+        <div class="table-box">
+
+            {{ table|safe }}
+
+        </div>
+
+    {% endif %}
+
+</body>
+</html>
